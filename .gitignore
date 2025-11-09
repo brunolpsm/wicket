@@ -1,0 +1,70 @@
+# ============================================
+# 🧩 Projeto EAR/WAR – Maven + Spring + Jetty
+# ============================================
+
+# ------------------------------
+# Diretórios de build
+# ------------------------------
+target/
+*/target/
+# Ignora todos os targets dentro de projeto-ear
+projeto-ear/**/target/
+
+
+# ------------------------------
+# IDEs e Ferramentas
+# ------------------------------
+# IntelliJ IDEA
+.idea/
+*.iml
+*.iws
+
+# Eclipse
+.project
+.classpath
+.settings/
+
+# VS Code
+.vscode/
+
+# ------------------------------
+# Arquivos temporários
+# ------------------------------
+*.log
+*.tmp
+*.bak
+*.swp
+*.swo
+*.DS_Store
+Thumbs.db
+
+# ------------------------------
+# Arquivos do sistema
+# ------------------------------
+# macOS / Windows
+.DS_Store
+ehthumbs.db
+Icon?
+desktop.ini
+
+# ------------------------------
+# Scripts e binários locais
+# ------------------------------
+*.sh~
+*.bat~
+*.jar
+*.war
+*.ear
+
+# ------------------------------
+# Arquivos de cache e dependências
+# ------------------------------
+.mvn/
+logs/
+dependency-reduced-pom.xml
+
+# ------------------------------
+# Configurações pessoais
+# ------------------------------
+.env
+*.local
