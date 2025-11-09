@@ -2,7 +2,7 @@
 
 # =============================================================================
 # Projeto EAR/WAR com Spring 3.2.18 + Spring Batch 2.2.7 + Java 8
-#   • Tomcat Embedded (mvn tomcat7:run)
+#   • Jetty Embedded (mvn jetty:run)
 #   • Batch executável via web (http://localhost:8080/app/run-batch)
 #   • Batch standalone (java -cp … Launcher)
 #   • EAR gerado (projeto-ear-1.0.0.ear)
@@ -30,7 +30,7 @@ cat <<'EOF' > pom.xml
     <version>1.0.0</version>
     <packaging>pom</packaging>
 
-    <name>Projeto EAR/WAR – Java 8 + Spring 3.2 + Tomcat Embedded</name>
+    <name>Projeto EAR/WAR – Java 8 + Spring 3.2 + Jetty Embedded</name>
 
     <properties>
         <java.version>1.8</java.version>
@@ -133,7 +133,7 @@ public class MeuServiceImpl {
 EOF
 
 # ----------------------------------------------------------------------
-# 3. Módulo web
+# 3. Módulo web (com Jetty)
 # ----------------------------------------------------------------------
 mkdir -p web/src/main/java/com/empresa/web
 mkdir -p web/src/main/webapp/WEB-INF
@@ -186,13 +186,18 @@ cat <<'EOF' > web/pom.xml
 
     <build>
         <plugins>
+            <!-- Jetty Embedded -->
             <plugin>
-                <groupId>org.apache.tomcat.maven</groupId>
-                <artifactId>tomcat7-maven-plugin</artifactId>
-                <version>2.2</version>
+                <groupId>org.eclipse.jetty</groupId>
+                <artifactId>jetty-maven-plugin</artifactId>
+                <version>9.4.53.v20231009</version>
                 <configuration>
-                    <path>/app</path>
-                    <port>8080</port>
+                    <webApp>
+                        <contextPath>/app</contextPath>
+                    </webApp>
+                    <httpConnector>
+                        <port>8080</port>
+                    </httpConnector>
                 </configuration>
             </plugin>
         </plugins>
@@ -275,7 +280,7 @@ cat <<'EOF' > web/src/main/webapp/WEB-INF/dispatcher-servlet.xml
 </beans>
 EOF
 
-# BatchController (corrigido)
+# BatchController corrigido
 cat <<'EOF' > web/src/main/java/com/empresa/web/BatchController.java
 package com.empresa.web;
 
@@ -298,7 +303,7 @@ public class BatchController {
     @ResponseBody
     public String runBatch() throws Exception {
         JobParameters params = new JobParametersBuilder()
-                .addLong("time", System.currentTimeMillis()) // Evita erro de JobInstanceAlreadyComplete
+                .addLong("time", System.currentTimeMillis())
                 .toJobParameters();
 
         jobLauncher.run(meuJob, params);
@@ -551,8 +556,8 @@ echo "Comandos úteis:"
 echo "  cd $ROOT_DIR"
 echo "  mvn clean install"
 echo ""
-echo "  # Tomcat Embedded"
-echo "  cd web && mvn tomcat7:run"
+echo "  # Jetty Embedded"
+echo "  cd web && mvn jetty:run"
 echo "  Acesse: http://localhost:8080/app/run-batch"
 echo ""
 echo "  # Teste rápido"
